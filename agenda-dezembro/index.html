@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Agenda do Feed · Øliver's</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Geist:wght@400;500;600&display=swap">
+<style>
+/* Layout: uma coluna, um bloco por post em ordem de data; artes em fila rolável ao lado da legenda */
+:root{
+  --bg:#F7F7F7; --surface:#FFFFFF; --ink:#1A1A1A; --muted:#6B6B6B; --line:#E4E2DE;
+  --accent:#603F2E; --soft:#F5F0E8; --ok:#1E7A46; --warn:#9A6700;
+  --f-display:"Baskervville",Georgia,serif; --f-body:"Geist",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000; --surface:#0E0E0E; --ink:#F2F2F2; --muted:#A8A8A8; --line:#1F1F1F; --accent:#C79A7F; --soft:#1A120D; --ok:#5CC98A; --warn:#E0B44C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000; --surface:#0E0E0E; --ink:#F2F2F2; --muted:#A8A8A8; --line:#1F1F1F; --accent:#C79A7F; --soft:#1A120D; --ok:#5CC98A; --warn:#E0B44C; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 64px}
+h1{font:400 clamp(2rem,3vw + 1rem,2.8rem)/1.1 var(--f-display);margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 28px;font-size:15px}
+.post{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.date{min-width:0}
+.date b{display:block;font:400 2.4rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.date span{font:600 11px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.date i{display:block;font-style:normal;margin-top:6px;font-size:14px;color:var(--accent);font-weight:600}
+.body{min-width:0;display:grid;gap:12px}
+.body h2{font:600 18px/1.3 var(--f-body);margin:0}
+.st{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid currentColor;justify-self:start}
+.st.ok{color:var(--ok)} .st.warn{color:var(--warn)}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.strip img{height:260px;width:auto;flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--soft)}
+.noart{background:var(--soft);border:1px dashed var(--line);color:var(--muted);font-size:14px;padding:18px 16px}
+.cap{background:var(--surface);border:1px solid var(--line);padding:14px 16px;white-space:pre-wrap;font-size:14.5px;line-height:1.55}
+.copy{justify-self:start;font:600 13px/1 var(--f-body);padding:9px 14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;cursor:pointer}
+.copy:hover{background:var(--accent);border-color:var(--accent)}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.julia{background:var(--soft);border:1px solid var(--line);padding:18px 20px;margin:0 0 28px}
+.julia h2{font:600 11px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.julia ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.julia li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.julia li:first-child{border-top:none}
+.julia li span{color:var(--muted)}
+.wip .body{gap:10px}
+.wip-next{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.wip .wt{font:600 17px/1.3 var(--f-body);margin:0}
+.info{margin:0;font-size:14.5px;color:var(--muted)}
+.info a{color:var(--accent);font-weight:600}
+@media (max-width:640px){.julia li{grid-template-columns:1fr;gap:2px}
+.post{grid-template-columns:1fr;gap:12px}.date b{display:inline;font-size:1.8rem;margin-right:8px}.strip img{height:220px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>Agenda do feed</h1>
+  <p class="lead">Øliver's · posts a partir de 02/12 com arte, legenda e data.</p>
+
+  <section class="julia" aria-labelledby="h-julia">
+    <h2 id="h-julia">Com a Julia · aguardando arte</h2>
+    <ul>
+      <li><b>Estático "Um pedaço só? Em dezembro?!"</b><span>Rabanada · feed, story e quadrado</span></li>
+      <li><b>Carrossel "It's time"</b><span>Rabanada · versão atualizada</span></li>
+      <li><b>Estático da "dívida" de pizza</b><span>"Marque quem precisa resolver essa dívida antes do ano acabar"</span></li>
+      <li><b>Seleção dos 5 sabores</b><span>Golden Aussie, Targaryen, Rabanada, Torta de Limão e Best Tasty Ribs</span></li>
+      <li><b>Engajado do Mês · Edição de Natal</b><span>Carrossel de 3 telas · briefing enviado pela Manu</span></li>
+    </ul>
+  </section>
+
+  <section class="julia wip" aria-labelledby="h-wip">
+    <h2 id="h-wip">Conteúdos em andamento, mas não com a Julia</h2>
+    <div class="body">
+      <h3 class="wt">Retrospectiva Øliver's · estilo retrospectiva do Spotify</h3>
+      <span class="st warn">Aprovação cobrada da Manu · subir até qui 03/12</span>
+      <p class="info">Carrossel de 9 telas, "Nossas faixas de 2026". Aguarda a aprovação da Manu e mais informações para deixar o material mais completo. Detalhes no <a href="https://github.com/dev-seven7/cs-olivers/issues/280" target="_blank" rel="noopener">#280</a>.</p>
+      <div class="strip"><img src="img/retro-1.jpg" alt="Tela 1: Neste ano, a gente fez muita pizza que você comeu e amou!"><img src="img/retro-2.jpg" alt="Tela 2: A gente deu uma crescidinha"><img src="img/retro-3.jpg" alt="Tela 3: Nossas faixas de 2026"><img src="img/retro-4.jpg" alt="Tela 4: A Lapa entrou no mapa"><img src="img/retro-5.jpg" alt="Tela 5: Copa do Mundo com Coca-Cola"><img src="img/retro-6.jpg" alt="Tela 6"><img src="img/retro-7.jpg" alt="Tela 7"><img src="img/retro-8.jpg" alt="Tela 8"><img src="img/retro-9.jpg" alt="Tela 9: fechamento com a Pizza de Rabanada"></div>
+      <div class="cap" id="c7">Neste ano, a gente fez muita pizza que você comeu e amou. 🍕
+E chegou a hora de dar o play na nossa retrospectiva 2026:
+
+1. A Lapa no mapa
+2. Copa com Coca-Cola
+3. Só um pai
+4. Pizza no cinema
+5. Pizza oficial do Copa Rio
+6. Pizza de Rabanada
+
+Arrasta pro lado pra ouvir cada faixa 👉
+
+E aí, qual foi a sua faixa favorita do ano? Conta aqui nos comentários 👇
+
+E a Pizza de Rabanada já voltou: peça pelo link da bio.
+
+#retrospectiva2026 #retrospectiva #trend #pizza #pizzalovers #OliversPizza</div>
+      <button class="copy" data-c="c7" type="button">Copiar legenda</button>
+    </div>
+    <div class="body wip-next">
+      <h3 class="wt">Carrossel · compilado de memes de dezembro</h3>
+      <span class="st warn">Aguardando aprovação da Manu · #281</span>
+      <p class="info">5 telas em formato de meme, com as fotos da pasta "memes natal". Entra na semana do Natal, de 18 a 23/12, e não usa "peça agora" no dia 24.</p>
+      <div class="strip"><img src="img/memes-1.jpg" alt="Capa: Dito isso, jingle bells"><img src="img/memes-2.jpg" alt="Quando o tio pergunta do namoro e você enfia mais uma fatia na boca"><img src="img/memes-3.jpg" alt="Ceia: 10 pratos. Eu: esperando a Pizza de Rabanada"><img src="img/memes-4.jpg" alt="Amigo secreto de R$ 50 e eu querendo ganhar uma pizza gigante"><img src="img/memes-5.jpg" alt="Dia 26: sobra de pernil na geladeira, eu no app pedindo pizza"></div>
+      <div class="cap" id="c8">Dezembro chegou e a gente se identificou com todos 😂
+
+Qual desses é você? Manda pro grupo da família 👇
+
+#natal #memes #pizza #pizzalovers #OliversPizza</div>
+      <button class="copy" data-c="c8" type="button">Copiar legenda</button>
+      <p class="info" style="display:none"> Detalhes no <a href="https://github.com/dev-seven7/cs-olivers/issues/243#issuecomment-7349591217" target="_blank" rel="noopener">#243</a>.</p>
+    </div>
+  </section>
+
+  <div class="post">
+    <div class="date"><b>02</b><span>Qua · dez</span><i>12h05</i></div>
+    <div class="body">
+      <h2>Trend · O Diário da ØLV (Buffett e Caine)</h2>
+      <span class="st ok">Programado</span>
+      <div class="strip"><img src="img/diario-1.jpg" alt="Capa: Dois grandes nomes. Uma mesma data."><img src="img/diario-2.jpg" alt="Warren Buffett"><img src="img/diario-3.jpg" alt="Michael Caine"><img src="img/diario-4.jpg" alt="Todo mundo merece um Alfred"></div>
+      <div class="cap" id="c2">Qual filme do Michael Caine você vai rever hoje? 🖤
+
+E hoje, o jantar é por nossa conta: a gente leva até você. Link na bio.
+
+📷 Fotos: U.S. International Trade Administration (domínio público) · Manfred Werner/Tsui, CC BY 3.0 · Mark Hirschey, CC BY-SA 2.0 · John Mathew Smith/celebrity-photos.com, CC BY-SA 2.0 (todas editadas)</div>
+      <button class="copy" data-c="c2" type="button">Copiar legenda</button>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="date"><b>02</b><span>Qua · dez</span><i>18h05</i></div>
+    <div class="body">
+      <h2>Agradecimento aos fornecedores da Black Friday</h2>
+      <span class="st ok">Programado</span>
+      <div class="strip"><img src="img/forn-1.jpg" alt="Tela 1: Obrigado, parceiros"><img src="img/forn-2.jpg" alt="Tela 2: rede de parceiros"></div>
+      <div class="cap" id="c1">A Black Friday 2026 foi o maior recorde da história da Øliver's. 🖤
+
+Uma campanha gigante, de seis dígitos, e ninguém chega lá sozinho. Isso só foi possível porque tinha uma rede de parceiros com a gente, e cada um contribuiu muito pra esse resultado:
+
+TMX-Exact · Santa Maria · Villa Camarão · Prads · Benassi · Rio Quality
+
+Obrigado por fazerem parte dessa campanha de sucesso. Que venham as próximas! 🍕</div>
+      <button class="copy" data-c="c1" type="button">Copiar legenda</button>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="date"><b>03</b><span>Qui · dez</span><i>18h15</i></div>
+    <div class="body">
+      <h2>Grinch · Pizza de Rabanada</h2>
+      <span class="st ok">Programado · stories com link manuais</span>
+      <div class="strip"><img src="img/grinch-1.jpg" alt="Grinch com a Pizza de Rabanada"></div>
+      <div class="cap" id="c3">Ele roubou o Natal. E a Pizza de Rabanada também. 💚
+
+E dá pra julgar? Rabanada, doce de leite e canela, na pizza que só aparece em dezembro.
+
+Garante a sua pelo cardápio oficial, no link da bio, antes que ele volte pra buscar mais. 🍕
+
+Marca aqui o Grinch que ia roubar a sua fatia 👇
+
+#PizzaDeRabanada #Rabanada #Natal #Novidade #Pizza #OliversPizza</div>
+      <button class="copy" data-c="c3" type="button">Copiar legenda</button>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="date"><b>04</b><span>Sex · dez</span><i>17h</i></div>
+    <div class="body">
+      <h2>"Faria de tudo pra ficar trincado até o verão"</h2>
+      <span class="st ok">Programado</span>
+      <div class="noart">Arte e legenda já estão no agendamento da Luiza.</div>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="date"><b>05</b><span>Sáb · dez</span><i>17h35</i></div>
+    <div class="body">
+      <h2>Reels · Presencial na Øliver's</h2>
+      <span class="st ok">Programado</span>
+      <div class="noart">Vídeo enviado à Manu pelo WhatsApp.</div>
+      <div class="cap" id="c5">POV: você trabalha no marketing da Øliver's e esse é o seu "presencial" 🍕😅
+
+Reunião? Só se tiver pizza na mesa. E sempre tem.
+
+Marca aquele amigo que ia amar esse emprego 👇
+
+#Pizza #OliversPizza #PizzaLovers #Marketing #TrabalhoDosSonhos</div>
+      <button class="copy" data-c="c5" type="button">Copiar legenda</button>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="date"><b>06</b><span>Dom · dez</span><i>17h05</i></div>
+    <div class="body">
+      <h2>Carrossel · Quem é você na mesa da Øliver's?</h2>
+      <span class="st ok">Programado</span>
+      <div class="strip"><img src="img/mesa-1.jpg" alt="Capa: Quem é você na mesa da Øliver's com a galera?"><img src="img/mesa-2.jpg" alt="1. A que não espera a amiga blogueira"><img src="img/mesa-3.jpg" alt="2. A que nem tira foto"><img src="img/mesa-4.jpg" alt="3. A que torce pra ninguém pegar"><img src="img/mesa-5.jpg" alt="4. A que fala que tá cheia"></div>
+      <div class="cap" id="c6">Toda mesa tem essas quatro pessoas. E você sabe exatamente qual delas é. 👀
+
+Comenta o seu número e manda pra galera da sua mesa: cada um se entrega 👇
+
+#Pizza #OliversPizza #PizzaLovers #AmoPizza</div>
+      <button class="copy" data-c="c6" type="button">Copiar legenda</button>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="date"><b>08</b><span>Ter · dez</span><i>Horário a definir</i></div>
+    <div class="body">
+      <h2>Reels · Réveillon Araruama · Desafio das sete ondinhas (criativo 5)</h2>
+      <span class="st warn">Pendente agendamento</span>
+      <div class="strip"><img src="img/ondinhas-1.jpg" alt="Frame do Reels Desafio das sete ondinhas"><img src="img/ondinhas-2.jpg" alt="Frame do Reels"><img src="img/ondinhas-3.jpg" alt="Frame do Reels"><img src="img/ondinhas-4.jpg" alt="Frame final do Reels"></div>
+      <p class="info">"Eu te desafio a conseguir pular 7 ondinhas…" · já tem música e trilha branca para tráfego. Vídeo na <a href="https://drive.google.com/drive/folders/1ZMMAT6hoEpluS2tH8QHG5yJ7XAODrZ_v" target="_blank" rel="noopener">pasta do Drive</a> · aprovado pela Manu no <a href="https://github.com/dev-seven7/cs-olivers/issues/160#issuecomment-7350838493" target="_blank" rel="noopener">#160</a>.</p>
+      <div class="cap" id="c9">Eu te desafio a pular 7 ondinhas depois de comer tanta pizza gostosa no Réveillon da Øliver's 🌊🍕
+
+Topa o desafio? Marca aqui quem vai virar o ano com você em Araruama 👇
+
+Réveillon Øliver's Araruama · em breve, reservas abertas.
+
+#reveillon #reveillon2027 #araruama #pizza #OliversPizza</div>
+      <button class="copy" data-c="c9" type="button">Copiar legenda</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
+  const el = document.getElementById(btn.dataset.c);
+  const done = () => { const t = btn.textContent; btn.textContent = "Copiado"; setTimeout(() => btn.textContent = t, 2000); };
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try { navigator.clipboard.writeText(el.textContent).then(done).catch(sel); } catch(e) { sel(); }
+}));
+</script>
+
+</body>
+</html>
