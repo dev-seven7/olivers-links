@@ -70,6 +70,10 @@ h2.sec small{font:600 12px var(--f-body);color:var(--muted);letter-spacing:.06em
 .card h4{margin:0;font:600 15px/1.3 var(--f-body)}
 .card p{margin:0;font-size:14px;color:var(--muted)}
 .card .meta{font:600 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.alert{margin:22px 0 0;border:2px solid var(--s-aprovacao);background:var(--surface);padding:16px 18px;display:grid;gap:6px}
+.alert .meta{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--s-aprovacao)}
+.alert h4{margin:0;font:600 17px/1.3 var(--f-body)}
+.alert p{margin:0;font-size:14.5px;color:var(--muted)}
 /* postados */
 details.done{border-top:1px solid var(--line);padding-top:6px}
 details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8px 0}
@@ -87,6 +91,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
 
   <div class="kpis" id="kpis"></div>
   <div class="legend" id="legend"></div>
+  <div id="alertas"></div>
 
   <h2 class="sec" id="proximos">Próximos posts <small id="prox-n"></small></h2>
   <div class="week" id="week"></div>
@@ -306,19 +311,6 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
   {
    "day": "07",
    "wd": "Seg",
-   "when": "A definir",
-   "title": "Engajado do Mês · Edição de Natal",
-   "status": "producao",
-   "label": "Com a Julia · precisa sair dia 07",
-   "issue": 271,
-   "imgs": [],
-   "noart": "Carrossel de 3 telas, com briefing enviado pela Manu. A arte está com a Julia.",
-   "info": null,
-   "cap": null
-  },
-  {
-   "day": "07",
-   "wd": "Seg",
    "when": "18h",
    "title": "Collab · influ · Pizza de Rabanada",
    "status": "producao",
@@ -523,7 +515,15 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "issue": 229
   }
  ],
- "versao": "0312s"
+ "destaque": [
+  {
+   "title": "Engajado do Mês · Edição de Natal",
+   "note": "Sem data ainda: a arte está com a Julia e ainda não chegou. Carrossel de 3 telas, briefing enviado pela Manu. A data é definida quando a arte chegar.",
+   "issue": 271,
+   "tag": "Não esquecer"
+  }
+ ],
+ "versao": "0312t"
 }</script>
 <script>
 const D = JSON.parse(document.getElementById("dados").textContent);
@@ -536,6 +536,8 @@ const pill = (s, label) => `<span class="pill" data-s="${s}">${esc(label || NOME
 const issueLink = p => p.issue ? `<a class="lnk" href="${GH}${p.issue}" target="_blank" rel="noopener">#${p.issue}</a>` : (p.link ? `<a class="lnk" href="${esc(p.link)}" target="_blank" rel="noopener">ver card</a>` : "");
 
 el("lead").textContent = `Øliver's · painel fixo do feed: o que vai sair, o que está em produção, as ideias e o que já foi postado. Atualizado em ${D.atualizado}.`;
+
+el("alertas").innerHTML = (D.destaque||[]).map(c => `<div class="alert"><span class="meta">⚠ ${esc(c.tag)} · sem data</span><h4>${esc(c.title)}</h4><p>${esc(c.note)}</p>${issueLink(c)}</div>`).join("");
 
 const futuros = D.posts.filter(p => p.status !== "postado");
 const postados = D.posts.filter(p => p.status === "postado");
