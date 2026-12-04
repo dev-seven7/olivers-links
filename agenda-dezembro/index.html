@@ -46,6 +46,25 @@ h2.sec small{font:600 12px var(--f-body);color:var(--muted);letter-spacing:.06em
 .day .th{aspect-ratio:4/5;background:var(--soft) center/cover no-repeat;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;padding:8px}
 .day .t{padding:10px 12px 12px;display:grid;gap:8px;font:600 13.5px/1.3 var(--f-body)}
 .day .t .pill{font-size:10px;justify-self:start}
+/* calendário */
+.calwd,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calwd div{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding:2px 0 6px}
+.cell{background:var(--surface);border:1px solid var(--line);min-height:170px;padding:6px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.cell.fora{background:transparent;border:0}
+.cell.vazio{border:1.5px dashed var(--s-aprovacao);background:transparent}
+.cell .sem{margin:auto;font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--s-aprovacao);text-align:center}
+.cell.passado{opacity:.5}
+.cell.hoje{outline:2px solid var(--accent);outline-offset:1px}
+.cell .n{font:400 1.35rem/1 var(--f-display);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;align-items:baseline}
+.cell .n small{font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.it{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-top:3px solid var(--c);background:var(--surface);min-width:0}
+.it .th{height:104px;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;font-size:10px;color:var(--muted);text-align:center;padding:4px}
+.multi .it .th{height:48px}
+.it .tt{font:600 11px/1.25 var(--f-body);padding:4px 5px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .st{display:block;font:600 9px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--c);padding:0 5px 5px}
+.it:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:700px){.calwd,.cal{gap:3px}.cell{min-height:58px;padding:4px;gap:3px}.cell .n{font-size:1rem}.cell .n small{display:none}
+ .it{height:7px;border:0;background:var(--c)}.it .th,.it .tt,.it .st{display:none}.cell .sem{font-size:8px;letter-spacing:0}}
 /* posts detalhados */
 .post{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
 .date b{display:block;font:400 2.4rem/1 var(--f-display);font-variant-numeric:tabular-nums}
@@ -93,8 +112,9 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
   <div class="legend" id="legend"></div>
   <div id="alertas"></div>
 
-  <h2 class="sec" id="proximos">Próximos posts <small id="prox-n"></small></h2>
-  <div class="week" id="week"></div>
+  <h2 class="sec" id="proximos">Calendário de dezembro <small id="prox-n"></small></h2>
+  <div class="calwd"><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div></div>
+  <div class="cal" id="cal"></div>
 
   <h2 class="sec" id="agenda">Agenda detalhada <small>arte, legenda e status</small></h2>
   <div id="list"></div>
@@ -849,7 +869,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "tag": "Não esquecer"
   }
  ],
- "versao": "0412t"
+ "versao": "0412u"
 }</script>
 <script>
 const D = JSON.parse(document.getElementById("dados").textContent);
@@ -878,14 +898,22 @@ const kp = [
 el("kpis").innerHTML = kp.map(([s,n,l,h]) => `<a class="kpi" data-s="${s}" href="${h}"><b>${n}</b><span>${l}</span></a>`).join("");
 el("legend").innerHTML = Object.keys(NOME).map(s => pill(s)).join("");
 
-el("prox-n").textContent = futuros.length + " na fila";
-el("week").innerHTML = futuros.map((p,i) => {
-  const th = p.imgs && p.imgs.length ? `style="background-image:url('${esc(p.imgs[0][0])}${V}')"` : "";
-  return `<a class="day" data-s="${p.status}" href="#p${i}">
-    <div class="d"><b>${esc(p.day)}</b><span>${esc(p.wd)} · ${esc(p.when)}</span></div>
-    <div class="th" ${th}>${th ? "" : "Arte no agendamento"}</div>
-    <div class="t">${esc(p.title)}${pill(p.status, p.label)}</div></a>`;
-}).join("");
+const hj = new Date(); const HOJE = (hj.getFullYear()===2026 && hj.getMonth()===11) ? hj.getDate() : 0;
+const porDia = {};
+D.posts.forEach(p => { const n = parseInt(p.day,10); if (!n) return; (porDia[n] = porDia[n] || []).push(p); });
+const ancora = p => p.status === "postado" ? "#postados" : "#p" + futuros.indexOf(p);
+let cells = `<div class="cell fora"></div>`; let semPost = 0;   // 01/12/2026 é terça
+for (let d = 1; d <= 31; d++) {
+  const ps = porDia[d] || []; const passado = HOJE && d < HOJE;
+  const cls = ["cell", ps.length ? "" : "vazio", ps.length > 1 ? "multi" : "", passado ? "passado" : "", d === HOJE ? "hoje" : ""].join(" ");
+  if (!ps.length && !passado) semPost++;
+  cells += `<div class="${cls}"><div class="n">${String(d).padStart(2,"0")}${d === HOJE ? "<small>hoje</small>" : ""}</div>` +
+    (ps.length ? ps.map(p => { const img = p.imgs && p.imgs.length ? p.imgs[0][0] : "";
+      return `<a class="it" data-s="${p.status}" href="${ancora(p)}" title="${esc(p.title)}"><div class="th"${img ? ` style="background-image:url('${esc(img)}${V}')"` : ""}>${img ? "" : "sem arte ainda"}</div><span class="tt">${esc(p.title)}</span><span class="st">${esc(NOME[p.status])}</span></a>`; }).join("")
+      : (passado ? "" : `<span class="sem">sem post</span>`)) + `</div>`;
+}
+el("cal").innerHTML = cells + `<div class="cell fora"></div><div class="cell fora"></div><div class="cell fora"></div>`;
+el("prox-n").textContent = futuros.length + " na fila · " + semPost + (semPost === 1 ? " dia sem post" : " dias sem post");
 
 const bloco = (p, id) => `<div class="post" id="${id}">
   <div class="date"><b>${esc(p.day)}</b><span>${esc(p.wd)} · dez</span><i>${esc(p.when)}</i></div>
