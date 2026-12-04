@@ -58,7 +58,8 @@ h2.sec small{font:600 12px var(--f-body);color:var(--muted);letter-spacing:.06em
 .cell .n{font:400 1.35rem/1 var(--f-display);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;align-items:baseline}
 .cell .n small{font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .it{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-top:3px solid var(--c);background:var(--surface);min-width:0}
-.it .th{height:104px;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;font-size:10px;color:var(--muted);text-align:center;padding:4px}
+.it .th{height:104px;background:color-mix(in srgb,var(--c) 12%,var(--surface)) center/cover no-repeat;display:grid;place-items:center;font-size:10.5px;color:var(--c);text-align:center;padding:4px}
+.it .th b{font-weight:700;letter-spacing:.02em}
 .multi .it .th{height:48px}
 .it .tt{font:600 11px/1.25 var(--f-body);padding:4px 5px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .it .st{display:block;font:600 9px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--c);padding:0 5px 5px}
@@ -547,6 +548,10 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "title": "Reels · Montagem da Pizza Marie",
    "imgs": [
     [
+     "img/marie-6.jpg",
+     "Fecho: sabor exclusivo"
+    ],
+    [
      "img/marie-1.jpg",
      "Molho de tomate"
     ],
@@ -565,10 +570,6 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
     [
      "img/marie-5.jpg",
      "Direto pro forno"
-    ],
-    [
-     "img/marie-6.jpg",
-     "Fecho: sabor exclusivo"
     ]
    ],
    "info": "Falta confirmar: cebola roxa é ingrediente oficial? E o nome do verde por cima (take sem texto).",
@@ -914,7 +915,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "tag": "Não esquecer"
   }
  ],
- "versao": "0413c"
+ "versao": "0413e"
 }</script>
 <script>
 const D = JSON.parse(document.getElementById("dados").textContent);
@@ -944,6 +945,7 @@ el("kpis").innerHTML = kp.map(([s,n,l,h]) => `<a class="kpi" data-s="${s}" href=
 el("legend").innerHTML = Object.keys(NOME).map(s => pill(s)).join("");
 
 const hj = new Date(); const HOJE = (hj.getFullYear()===2026 && hj.getMonth()===11) ? hj.getDate() : 0;
+const SEMIMG = {postado:"✓ Já postado", agendado:"✓ Já agendado", agendar:"Pronto · falta agendar", aprovacao:"Aguardando aprovação", producao:"Em produção", ideia:"Ideia"};
 const porDia = {};
 D.posts.forEach(p => { const n = parseInt(p.day,10); if (!n) return; (porDia[n] = porDia[n] || []).push(p); });
 const ancora = p => p.status === "postado" ? "#postados" : "#p" + futuros.indexOf(p);
@@ -954,7 +956,7 @@ for (let d = 1; d <= 31; d++) {
   if (!ps.length && !passado) semPost++;
   cells += `<div class="${cls}"><div class="n">${String(d).padStart(2,"0")}${d === HOJE ? "<small>hoje</small>" : ""}</div>` +
     (ps.length ? ps.map(p => { const img = p.imgs && p.imgs.length ? p.imgs[0][0] : "";
-      return `<a class="it" data-s="${p.status}" href="${ancora(p)}" title="${esc(p.title)}"><div class="th"${img ? ` style="background-image:url('${esc(img)}${V}')"` : ""}>${img ? "" : "sem arte ainda"}</div><span class="tt">${esc(p.title)}</span><span class="st">${esc(NOME[p.status])}</span></a>`; }).join("")
+      return `<a class="it" data-s="${p.status}" href="${ancora(p)}" title="${esc(p.title)}"><div class="th"${img ? ` style="background-image:url('${esc(img)}${V}')"` : ""}>${img ? "" : `<b>${esc(SEMIMG[p.status] || NOME[p.status])}</b>`}</div><span class="tt">${esc(p.title)}</span><span class="st">${esc(NOME[p.status])}</span></a>`; }).join("")
       : (passado ? "" : `<span class="sem">sem post</span>`)) + `</div>`;
 }
 el("cal").innerHTML = cells + `<div class="cell fora"></div><div class="cell fora"></div><div class="cell fora"></div>`;
