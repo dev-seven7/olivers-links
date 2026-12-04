@@ -65,6 +65,9 @@ h2.sec small{font:600 12px var(--f-body);color:var(--muted);letter-spacing:.06em
 .it:focus-visible{outline:2px solid var(--accent)}
 @media (max-width:700px){.calwd,.cal{gap:3px}.cell{min-height:58px;padding:4px;gap:3px}.cell .n{font-size:1rem}.cell .n small{display:none}
  .it{height:7px;border:0;background:var(--c)}.it .th,.it .tt,.it .st{display:none}.cell .sem{font-size:8px;letter-spacing:0}}
+/* mockup do feed */
+.igfeed{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--bg)}
+.igfeed .q{aspect-ratio:1/1;background:#d9d6d0 center/cover no-repeat;display:block}
 /* posts detalhados */
 .post{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
 .date b{display:block;font:400 2.4rem/1 var(--f-display);font-variant-numeric:tabular-nums}
@@ -127,6 +130,9 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
 
   <h2 class="sec" id="postados">Postados <small id="post-n"></small></h2>
   <div id="done"></div>
+
+  <h2 class="sec" id="mockup">Mockup do feed <small id="mock-n"></small></h2>
+  <div class="igfeed" id="igfeed"></div>
 </div>
 
 <script type="application/json" id="dados">{
@@ -908,7 +914,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "tag": "Não esquecer"
   }
  ],
- "versao": "0413b"
+ "versao": "0413c"
 }</script>
 <script>
 const D = JSON.parse(document.getElementById("dados").textContent);
@@ -974,6 +980,12 @@ el("ide").innerHTML = D.ideias.map(c => `<div class="card" data-s="ideia"><span 
 el("post-n").textContent = postados.length + " em dezembro";
 el("done").innerHTML = postados.length ? `<details class="done"><summary>Ver os ${postados.length} posts publicados</summary>${postados.map((p,i) => bloco(p, "d"+i)).join("")}</details>` : `<p class="empty">Nenhum ainda.</p>`;
 
+
+const noFeed = D.posts.filter(p => !/não conta no feed/i.test((p.label||"") + " " + (p.noart||"")));
+const ordem = noFeed.map((p,i) => [parseInt(p.day,10)||0, i, p]).sort((a,b) => b[0]-a[0] || b[1]-a[1]).map(x => x[2]);
+el("mock-n").textContent = ordem.length + " posts · do mais recente pro mais antigo";
+el("igfeed").innerHTML = ordem.map(p => { const img = p.imgs && p.imgs.length ? p.imgs[0][0] : "";
+  return `<span class="q" title="${esc(p.day)}/12 · ${esc(p.title)}"${img ? ` style="background-image:url('${esc(img)}${V}')"` : ""}></span>`; }).join("");
 document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
   const c = document.getElementById(btn.dataset.c);
   const ok = () => { const t = btn.textContent; btn.textContent = "Copiado"; setTimeout(() => btn.textContent = t, 2000); };
