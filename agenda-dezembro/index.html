@@ -801,6 +801,18 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "issue": 243
   },
   {
+   "day": "28",
+   "wd": "Seg",
+   "when": "A definir",
+   "title": "Reservado · trend da semana",
+   "imgs": [],
+   "info": null,
+   "noart": "Dia reservado de propósito: vai sair a trend que surgir na semana (formato e tema decididos na hora). Por isso ainda não tem post.",
+   "cap": "",
+   "status": "ideia",
+   "label": "Reservado pra trend da semana"
+  },
+  {
    "day": "29",
    "wd": "Ter",
    "when": "A definir",
@@ -915,7 +927,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "tag": "Não esquecer"
   }
  ],
- "versao": "0413e"
+ "versao": "0413f"
 }</script>
 <script>
 const D = JSON.parse(document.getElementById("dados").textContent);
@@ -945,7 +957,7 @@ el("kpis").innerHTML = kp.map(([s,n,l,h]) => `<a class="kpi" data-s="${s}" href=
 el("legend").innerHTML = Object.keys(NOME).map(s => pill(s)).join("");
 
 const hj = new Date(); const HOJE = (hj.getFullYear()===2026 && hj.getMonth()===11) ? hj.getDate() : 0;
-const SEMIMG = {postado:"✓ Já postado", agendado:"✓ Já agendado", agendar:"Pronto · falta agendar", aprovacao:"Aguardando aprovação", producao:"Em produção", ideia:"Ideia"};
+const SEMIMG = {postado:"✓ Já postado", agendado:"✓ Já agendado", agendar:"Pronto · falta agendar", aprovacao:"Aguardando aprovação", producao:"Em produção", ideia:"Reservado"};
 const porDia = {};
 D.posts.forEach(p => { const n = parseInt(p.day,10); if (!n) return; (porDia[n] = porDia[n] || []).push(p); });
 const ancora = p => p.status === "postado" ? "#postados" : "#p" + futuros.indexOf(p);
